@@ -1,0 +1,39 @@
+---
+import { profile as p } from '../data/profile.js';
+---
+<section class="contact" id="contact">
+  <div class="wrap cols">
+    <div>
+      <h2>Interested in working together?</h2>
+      <p>I’d like to hear about engineering roles and collaborations in workflow automation, visual tooling and AI applications. I usually reply within three working days.</p>
+      <a class="mail" href={`mailto:${p.email}`}>{p.email}</a>
+      <p class="links"><a href={`tel:${p.phone.replaceAll(' ', '')}`}>{p.phone}</a><a href={p.linkedin}>LinkedIn</a><a href={p.github}>GitHub</a></p>
+    </div>
+    <form id="form">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn">Open email draft</button>
+      <p class="note">This opens your email app with the message filled in.</p>
+    </form>
+  </div>
+</section>
+<script is:inline define:vars={{ to: p.email }}>
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    location.href = `mailto:${to}?subject=${encodeURIComponent('Portfolio enquiry from ' + f.get('name'))}&body=${encodeURIComponent(f.get('message') + '\n\nReply to: ' + f.get('email'))}`;
+  });
+</script>
+<style>
+.contact{margin-top:6rem;background:var(--blue);color:#fff;padding:4rem 0}
+.contact a{color:#fff}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+.mail{display:block;font:700 clamp(1.3rem,3vw,1.9rem) Bric,sans-serif;margin:1.5rem 0 1rem;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem}
+form{display:flex;flex-direction:column;gap:.9rem}
+label{display:flex;flex-direction:column;font-weight:600;gap:.25rem}
+input,textarea{font:inherit;padding:.6rem .75rem;border:0;border-radius:6px;color:var(--ink);background:#fff}
+.btn{border-color:#fff;color:#fff;align-self:start}.btn:hover{background:#fff;color:var(--blue)}
+.note{font-size:.9rem;color:#dbe3ff}
+@media(max-width:52rem){.cols{grid-template-columns:1fr}}
+</style>

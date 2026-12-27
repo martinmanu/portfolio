@@ -1,0 +1,25 @@
+---
+import { stats, results } from '../data/profile.js';
+---
+<section class="wrap block" id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I’m a software engineer at Oracle, where I own the Workspaces and Extensions UI for RightNow. Before that I spent three years at Infosys building an ML-powered network maintenance platform: its workflow modeller, its topology view and the frontend around them.</p>
+      <p>Outside work I maintain Zenode, Cryonix and Boot-Theme.</p>
+      <dl>{stats.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+    </div>
+  </div>
+  <ul class="results">{results.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul>
+</section>
+<style>
+.about{max-width:44rem}
+.about p{margin-bottom:1rem;max-width:38rem}
+dl{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:1.75rem}
+dl div{display:flex;flex-direction:column-reverse}
+dd{font:800 2.6rem/1 Bric,sans-serif;color:var(--blue)}dt{color:var(--slate);font-size:.95rem}
+.results{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;list-style:none;margin-top:3rem}
+.results li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--line)}
+.results b{font:700 1.9rem Bric,sans-serif}
+@media(max-width:52rem){.results{grid-template-columns:1fr}}
+</style>

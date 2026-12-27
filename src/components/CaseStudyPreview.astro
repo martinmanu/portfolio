@@ -1,0 +1,12 @@
+---
+// Previous / next case-study links at the end of a case-study page.
+const { projects } = Astro.props;
+---
+<nav class="more" aria-label="Other case studies">
+  {projects.map(p => <a href={`${p.slug}.html`}><strong>{p.name}</strong><span>{p.summary}</span></a>)}
+</nav>
+<style>
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1rem;margin-top:4rem}
+a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.25rem;text-decoration:none;color:var(--ink)}
+span{color:var(--slate);font-size:.95rem}
+</style>

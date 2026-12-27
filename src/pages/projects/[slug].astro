@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseStudyPreview from '../../components/CaseStudyPreview.astro';
+import { projects } from '../../data/projects.js';
+export function getStaticPaths() { return projects.map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+---
+<Base title={`${p.name} case study | Manu Martin`} description={p.summary} root="../" path={`projects/${p.slug}.html`}>
+  <article class="wrap case">
+    <p><a href="../index.html#projects">All projects</a></p>
+    <h1>{p.name}</h1>
+    <p class="lead">{p.summary}</p>
+    <ul class="tags">{p.tech.map(t => <li>{t}</li>)}</ul>
+    <pre class="term install">$ {p.install}</pre>
+    <div class="actions">
+      {p.demo && <a class="btn solid" href={p.demo}>Live demo</a>}
+      {p.repo && <a class="btn" href={p.repo}>GitHub repository</a>}
+      <a class="btn" href={p.npm}>npm package</a>
+    </div>
+    <h2>Problem and user context</h2><p>{p.problem}</p>
+    <h2>Constraints and tradeoffs</h2><ul class="list">{p.constraints.map(x => <li>{x}</li>)}</ul>
+    <h2>Architecture</h2><ol class="flow">{p.flow.map(x => <li>{x}</li>)}</ol>
+    <h2>{p.states ? 'Screens and states' : 'In use'}</h2>
+    {p.states
+      ? p.states.map((s, i) => <figure><img src={`../${s}`} width="1120" height="520" loading="lazy" alt={i ? 'Workflow with completed steps highlighted' : 'Workflow at rest'}><figcaption class="meta">{i ? 'Run state: completed steps highlighted' : 'Idle state'}</figcaption></figure>)
+      : <pre class="term">{p.code}</pre>}
+    <h2>Results and lessons</h2>
+    <p><strong>{p.outcome}</strong></p><ul class="list">{p.lessons.map(x => <li>{x}</li>)}</ul>
+    <CaseStudyPreview projects={projects.filter(x => x.slug !== p.slug)} />
+    <div class="actions"><a class="btn solid" href="../index.html#contact">Get in touch</a></div>
+  </article>
+</Base>
+<style>
+.case{max-width:54rem;padding-top:2.5rem;padding-bottom:5rem}
+h1{font-size:clamp(2.6rem,7vw,4.5rem);margin:1rem 0 .5rem}
+h2{font-size:1.6rem;margin:3rem 0 .75rem}
+.lead{font-size:1.2rem;color:var(--slate);margin-bottom:1rem}
+.install{margin-top:1.25rem}
+.list{padding-left:1.1rem}.list li{margin-bottom:.5rem}
+.flow{display:flex;flex-wrap:wrap;gap:1.75rem;list-style:none;background:#fff radial-gradient(#c6cee0 1px,transparent 1.2px) 0 0/20px 20px;border:1px solid var(--line);border-radius:8px;padding:1.5rem}
+.flow li{position:relative;border:1.5px solid var(--ink);border-radius:8px;background:#fff;padding:.6rem 1rem;font-weight:600}
+.flow li:not(:last-child)::after{content:"›";position:absolute;right:-1.2rem;top:.5rem;font-size:1.4rem}
+figure{margin-bottom:1.5rem}figure img{border:1px solid var(--line);border-radius:8px}
+</style>

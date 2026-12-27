@@ -1,0 +1,30 @@
+---
+const { root } = Astro.props;
+const home = `${root}index.html`;
+const links = [['about','About'],['skills','Skills'],['projects','Projects'],['experience','Experience'],['contact','Contact']];
+---
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={home}>Manu Martin</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b class="sr">Menu</b></button>
+    <nav id="nav" aria-label="Main">{links.map(([id, l]) => <a href={`${home}#${id}`}>{l}</a>)}</nav>
+  </div>
+</header>
+<script is:inline>
+  const b = document.querySelector('.burger'), n = document.getElementById('nav');
+  const set = o => { b.setAttribute('aria-expanded', o); n.classList.toggle('open', o); };
+  b.onclick = () => set(b.getAttribute('aria-expanded') !== 'true');
+  n.onclick = e => e.target.tagName === 'A' && set(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
+</script>
+<style is:global>
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:4rem}
+.brand{font:700 1.15rem Bric,sans-serif;color:var(--ink);text-decoration:none}
+#nav{display:flex;gap:1.75rem}#nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:.6rem;cursor:pointer}
+.burger span{display:block;width:1.2rem;height:2px;background:var(--ink);margin:3px 0}
+@media(max-width:48rem){.burger{display:block}
+ #nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--line)}
+ #nav.open{display:flex}#nav a{padding:.8rem 1.5rem}}
+</style>

@@ -1,0 +1,17 @@
+<section class="wrap block" id="workflow">
+  <h2>A workflow drawn with Zenode</h2>
+  <p class="intro">This canvas is my library, <code>@zenode/designer</code>, running live. The example is an AI-assisted support desk with a human review gate and an engineering escalation. Drag any step, or run the successful path.</p>
+  <div class="board">
+    <div class="bar"><button type="button" class="btn" id="run">Run successful path</button><button type="button" class="btn" id="reset">Reset</button></div>
+    <div class="scroll" tabindex="0" aria-label="Workflow canvas, scrolls sideways on small screens"><div id="zenode" role="img" aria-label="Ticket is classified, knowledge is searched and a reply drafted. After a confidence check and human review it is approved and sent, redrafted, or escalated to an engineer who ships a fix and updates the knowledge base."></div></div>
+  </div>
+</section>
+<script is:inline src="workflow.js" defer></script>
+<style>
+.intro{max-width:44rem;color:var(--slate);margin-bottom:1.25rem}
+.board{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;padding:.75rem;border-bottom:1px solid var(--line)}
+.bar .btn{padding:.35rem .85rem;font-size:.92rem}
+.scroll{overflow-x:auto}
+#zenode{width:1120px;height:520px;margin:0 auto;position:relative}
+</style>

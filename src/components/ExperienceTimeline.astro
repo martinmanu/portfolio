@@ -1,0 +1,22 @@
+---
+import { experience, education } from '../data/experience.js';
+---
+<section class="wrap block" id="experience">
+  <h2>Experience</h2>
+  <ol>{experience.map(e => (
+    <li>
+      <h3>{e.company}</h3><p class="meta">{e.dates}</p><p class="role">{e.role}</p>
+      <ul class="pts">{e.points.map(x => <li>{x}</li>)}</ul>
+      <ul class="tags">{e.tech.map(t => <li>{t}</li>)}</ul>
+    </li>))}
+    <li><h3>{education.degree}</h3><p class="meta">{education.dates}</p><p>{education.school}</p></li>
+  </ol>
+</section>
+<style>
+ol{list-style:none;border-left:2px solid var(--ink);margin-left:.4rem}
+ol>li{position:relative;padding:0 0 2.5rem 2rem}
+ol>li::before{content:"";position:absolute;left:-8px;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+ol>li:first-child::before{background:var(--amber)}
+h3{font-size:1.5rem}.role{font-weight:600;margin:.4rem 0}
+.pts{padding-left:1.1rem;max-width:46rem;margin-bottom:.9rem}
+</style>

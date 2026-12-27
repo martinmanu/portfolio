@@ -1,0 +1,29 @@
+---
+import css from '../styles/global.css?raw';
+import Header from '../components/Header.astro';
+import { profile } from '../data/profile.js';
+const { title, description, root = './', path = '' } = Astro.props;
+const url = `https://martinmanu.github.io/portfolio/${path}`;
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: 'Software Engineer', url: 'https://martinmanu.github.io/portfolio/', sameAs: [profile.github, profile.linkedin] };
+const fonts = `@font-face{font-family:Bric;src:url(${root}bric.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Inst;src:url(${root}inst.woff2) format("woff2");font-weight:400 700;font-display:swap}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  <meta property="og:type" content="website"><meta property="og:title" content={title}>
+  <meta property="og:description" content={description}><meta property="og:url" content={url}>
+  <meta property="og:image" content="https://martinmanu.github.io/portfolio/img/manu.webp">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+  <style is:inline set:html={fonts + css}></style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header root={root} />
+  <main id="main"><slot /></main>
+</body>
+</html>
