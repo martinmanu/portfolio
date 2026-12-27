@@ -10,7 +10,7 @@ export const profile = {
   leetcode: 'https://leetcode.com/u/Manu_Martin/',
   resume: 'Manu-Martin-CV.pdf',
 };
-export const stats = [['~5', 'years building software'], ['2', 'enterprise companies'], ['3', 'published libraries']];
+export const stats = [['5+', 'years building software'], ['2', 'enterprise companies'], ['3', 'published libraries']];
 export const results = [
   ['45%', 'improvement in automation efficiency, helped by the workflow modeller and topology view I built'],
   ['30%', 'faster page loads after Angular performance work'],

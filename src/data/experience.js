@@ -4,7 +4,7 @@ export const experience = [
       'Led the migration from CKEditor to Oracle’s ORTL editor.', 'Migrated Vue.js components to Preact to cut bundle size and improve rendering.',
       'Trace customer-reported failures across the CX stack and review changes to shared UI components.'],
     tech: ['TypeScript','Knockout.js','Preact'] },
-  { company: 'Infosys', role: 'Senior Systems Engineer', dates: 'Nov 2021 to Dec 2024',
+  { company: 'Infosys', role: 'Senior Systems Engineer', dates: 'Nov 2021 to Apr 2025',
     points: ['Sole frontend engineer on Smart Network Assurance, an ML-powered predictive maintenance platform, through its first enterprise client delivery.',
       'Built a BPMN workflow modeller and an interactive network topology view, which helped secure that client.',
       'Set up Jenkins pipelines and worked with the backend team on API response times.'],
